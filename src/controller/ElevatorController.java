@@ -1,5 +1,6 @@
 package controller;
 
+import enums.Direction;
 import model.Elevator;
 import model.ExternalRequest;
 import model.InternalRequest;
@@ -26,6 +27,7 @@ public class ElevatorController {
     }
 
     public void submitInternalRequest(Elevator elevator, InternalRequest request) {
-        elevator.addRequest(request.getDestinationFloor(), elevator);
+        Direction direction = request.getDestinationFloor() > elevator.getCurrentFloor() ? Direction.UP : Direction.DOWN;
+        elevator.addRequest(request.getDestinationFloor(), direction);
     }
 }
